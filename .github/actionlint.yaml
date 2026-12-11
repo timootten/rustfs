@@ -7,4 +7,3 @@ self-hosted-runner:
     - dind-sm-standard-2
     - smoke-testing
     - pf-testing
-    - sengi-basic-2-ubuntu-2404

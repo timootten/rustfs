@@ -204,7 +204,7 @@ jobs:
     name: Alert on scheduled failure
     needs: [distributed]
     if: github.repository == 'rustfs/rustfs' && (always() && github.event_name == 'schedule' && contains(needs.*.result, 'failure'))
-    runs-on: sengi-basic-2-ubuntu-2404
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: read
