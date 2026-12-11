@@ -75,7 +75,7 @@ jobs:
   cancel-closed-pr-runs:
     name: Cancel Closed PR Runs
     if: github.event_name == 'pull_request' && github.event.action == 'closed'
-    runs-on: ubuntu-latest
+    runs-on: sengi-basic-2-ubuntu-2404
     timeout-minutes: 10
     steps:
       - name: Explain cancellation run
@@ -87,7 +87,7 @@ jobs:
   cargo-deny:
     name: Cargo Deny
     if: github.repository == 'rustfs/rustfs' && (github.event_name != 'pull_request' || github.event.action != 'closed')
-    runs-on: ubuntu-latest
+    runs-on: sengi-basic-2-ubuntu-2404
     timeout-minutes: 20
     steps:
       - name: Checkout repository
@@ -130,7 +130,7 @@ jobs:
   workflow-pin-report:
     name: Workflow Pin Report
     if: github.repository == 'rustfs/rustfs' && (github.event_name != 'pull_request' || github.event.action != 'closed')
-    runs-on: ubuntu-latest
+    runs-on: sengi-basic-2-ubuntu-2404
     timeout-minutes: 5
     steps:
       - name: Checkout repository
@@ -164,7 +164,7 @@ jobs:
 
   dependency-review:
     name: Dependency Review
-    runs-on: ubuntu-latest
+    runs-on: sengi-basic-2-ubuntu-2404
     timeout-minutes: 30
     if: github.event_name == 'pull_request' && github.event.action != 'closed'
     permissions:
@@ -199,7 +199,7 @@ jobs:
     # open the Actions tab. Same ci-8 mechanism coverage.yml and
     # e2e-replication-nightly.yml already use.
     if: github.repository == 'rustfs/rustfs' && (always() && github.event_name == 'schedule' && contains(needs.*.result, 'failure'))
-    runs-on: ubuntu-latest
+    runs-on: sengi-basic-2-ubuntu-2404
     timeout-minutes: 10
     permissions:
       contents: read

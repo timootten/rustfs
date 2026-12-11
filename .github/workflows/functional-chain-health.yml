@@ -13,7 +13,7 @@ jobs:
   collect:
     if: github.repository == 'rustfs/rustfs'
     # Health remains available when either laboratory fleet is offline.
-    runs-on: ubuntu-latest
+    runs-on: sengi-basic-2-ubuntu-2404
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7

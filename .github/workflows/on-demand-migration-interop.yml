@@ -71,7 +71,7 @@ jobs:
     name: MinIO source (read-through, list-through, backfill)
     # Keep this scheduled interoperability lane scoped to the upstream repo.
     if: github.repository == 'rustfs/rustfs'
-    runs-on: ubuntu-latest
+    runs-on: sengi-basic-2-ubuntu-2404
     timeout-minutes: 90
     env:
       NO_PROXY: 127.0.0.1,localhost
@@ -186,7 +186,7 @@ jobs:
   cloud-source:
     name: ${{ matrix.provider }} source (three-case minimum)
     if: github.repository == 'rustfs/rustfs'
-    runs-on: ubuntu-latest
+    runs-on: sengi-basic-2-ubuntu-2404
     timeout-minutes: 45
     strategy:
       fail-fast: false
@@ -303,7 +303,7 @@ jobs:
     if: >-
       always() && github.event_name == 'schedule' &&
       (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
-    runs-on: ubuntu-latest
+    runs-on: sengi-basic-2-ubuntu-2404
     timeout-minutes: 10
     permissions:
       contents: read

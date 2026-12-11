@@ -53,7 +53,7 @@ jobs:
   sync:
     name: Merge main into gateway/integration
     if: github.repository == 'rustfs/rustfs'
-    runs-on: ubuntu-latest
+    runs-on: sengi-basic-2-ubuntu-2404
     timeout-minutes: 15
     steps:
       - name: Create the branch push token
@@ -148,7 +148,7 @@ jobs:
     # could not push or encountered merge conflicts must not stay visible only
     # in the Actions tab.
     if: github.repository == 'rustfs/rustfs' && (always() && github.event_name == 'schedule' && contains(needs.*.result, 'failure'))
-    runs-on: ubuntu-latest
+    runs-on: sengi-basic-2-ubuntu-2404
     timeout-minutes: 10
     permissions:
       contents: read

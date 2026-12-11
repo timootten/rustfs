@@ -39,7 +39,7 @@ jobs:
   resolve-source:
     if: github.repository == 'rustfs/rustfs'
     name: Resolve exact validation source
-    runs-on: ubuntu-latest
+    runs-on: sengi-basic-2-ubuntu-2404
     timeout-minutes: 10
     outputs:
       source_sha: ${{ steps.source.outputs.sha }}
@@ -63,7 +63,7 @@ jobs:
   build:
     needs: resolve-source
     name: Build immutable validation DEB
-    runs-on: ubuntu-latest
+    runs-on: sengi-basic-2-ubuntu-2404
     timeout-minutes: 150
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
@@ -144,7 +144,7 @@ jobs:
     needs: [resolve-source, build]
     name: Publish immutable validation DEB
     # Candidate-controlled build scripts never run on this fresh hosted runner.
-    runs-on: ubuntu-latest
+    runs-on: sengi-basic-2-ubuntu-2404
     timeout-minutes: 20
     env:
       VALIDATION_SOURCE_SHA: ${{ needs.resolve-source.outputs.source_sha }}
